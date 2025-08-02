@@ -1,0 +1,57 @@
+{
+  "name": "inquire",
+  "version": "1.0.0",
+  "description": "Intelligent Document Query System - Serverless RAG with Knowledge Graph",
+  "main": "index.js",
+  "scripts": {
+    "build": "sam build",
+    "deploy:dev": "sam deploy --config-env dev",
+    "deploy:staging": "sam deploy --config-env staging",
+    "deploy:prod": "sam deploy --config-env prod",
+    "test": "npm run test:ingestion && npm run test:agent && npm run test:admin",
+    "test:ingestion": "cd services/ingestion-pipeline && python -m pytest",
+    "test:agent": "cd services/agent-service && python -m pytest",
+    "test:admin": "cd services/admin-ui && python -m pytest",
+    "lint": "npm run lint:ingestion && npm run lint:agent && npm run lint:admin",
+    "lint:ingestion": "cd services/ingestion-pipeline && flake8 src/ tests/",
+    "lint:agent": "cd services/agent-service && flake8 src/ tests/",
+    "lint:admin": "cd services/admin-ui && flake8 .",
+    "format": "npm run format:ingestion && npm run format:agent && npm run format:admin",
+    "format:ingestion": "cd services/ingestion-pipeline && black src/ tests/",
+    "format:agent": "cd services/agent-service && black src/ tests/",
+    "format:admin": "cd services/admin-ui && black .",
+    "setup:dev": "npm install && npm run setup:python",
+    "setup:python": "npm run setup:ingestion && npm run setup:agent && npm run setup:admin",
+    "setup:ingestion": "cd services/ingestion-pipeline && python -m venv venv && source venv/bin/activate && pip install -r requirements.txt",
+    "setup:agent": "cd services/agent-service && python -m venv venv && source venv/bin/activate && pip install -r requirements.txt",
+    "setup:admin": "cd services/admin-ui && python -m venv venv && source venv/bin/activate && pip install -r requirements.txt",
+    "start:admin": "cd services/admin-ui && streamlit run app.py",
+    "clean": "rm -rf .aws-sam && find . -name 'venv' -type d -exec rm -rf {} + && find . -name '__pycache__' -type d -exec rm -rf {} + && find . -name '*.pyc' -delete"
+  },
+  "keywords": [
+    "rag",
+    "knowledge-graph",
+    "serverless",
+    "aws",
+    "lambda",
+    "opensearch",
+    "langchain",
+    "streamlit"
+  ],
+  "author": "Inquire Development Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/inquire.git"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0"
+  },
+  "workspaces": [
+    "services/*"
+  ]
+} 
